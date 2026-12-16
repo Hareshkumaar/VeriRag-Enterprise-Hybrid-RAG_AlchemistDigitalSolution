@@ -1,5 +1,7 @@
 # VeriRag — Enterprise Hybrid RAG Knowledge Assistant
 
+**Live Deployment:** https://zesty-enjoyment-production-90ee90da.up.railway.app
+
 Enterprise Hybrid RAG assistant built with **FastAPI**, **LangGraph**, **LangChain**, **ChromaDB**, **BM25Okapi**, **Cross-Encoder Reranking**, **Groq / Gemini**, **DeepEval**, and **React + TypeScript + Tailwind CSS**.
 
 ## System Architecture
