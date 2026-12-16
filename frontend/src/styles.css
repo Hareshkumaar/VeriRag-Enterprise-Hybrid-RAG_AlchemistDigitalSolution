@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #090d14;
+  --surface: #101722;
+  --surface-elevated: #111b28;
+  --line: #253544;
+  --accent: #39b9ed;
+  --accent-strong: #169bd1;
+  --text: #edf5ff;
+  --muted: #9aaec0;
+  --green: #68d9b2;
+  --purple: #a9baff;
+}
+
+body {
+  background: radial-gradient(ellipse at 55% 110%, #124b61 0%, transparent 65%), #090d14;
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+select {
+  color-scheme: dark;
+  background-color: #101722;
+  color: #edf5ff;
+}
+select option,
+select optgroup {
+  background-color: #101722;
+  color: #edf5ff;
+}
+select option:checked {
+  background-color: #17658a;
+  color: #ffffff;
+}
+
+select:focus-visible {
+  outline: 2px solid #39b9ed;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

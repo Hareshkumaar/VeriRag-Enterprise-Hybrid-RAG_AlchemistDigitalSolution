@@ -1,0 +1,58 @@
+================================================================================
+VERICORP ENTERPRISE - API INTEGRATION HANDBOOK (DOC-ENG-API-03)
+================================================================================
+Document ID: DOC-ENG-API-03
+Department: Engineering
+Effective Date: February 1, 2026
+Owner: Platform Architecture Team
+
+SECTION 1: AUTHENTICATION & TRANSPORT SECURITY
+--------------------------------------------------------------------------------
+All external and internal partner integrations with the VeriCorp Gateway API v2
+must use HTTPS (TLS 1.3 preferred, TLS 1.2 minimum). Plaintext HTTP requests
+are rejected at the edge load balancer.
+
+1.1 OAuth 2.0 Client Credentials Flow
+- Clients obtain a short-lived Bearer JWT from POST /oauth/token using their
+  assigned client_id and client_secret.
+- Access tokens expire after 3600 seconds (60 minutes). Clients should cache
+  tokens and refresh them at least 120 seconds before expiration.
+- Every API request must include both:
+  * Authorization: Bearer <jwt_token>
+  * X-VeriCorp-Client-Id: <assigned_client_id>
+
+1.2 Mutual TLS (mTLS) for Webhooks
+- All webhook endpoints under /v2/webhooks/* require Mutual TLS (mTLS) using
+  certificates signed by the VeriCorp Partner CA.
+- Webhook payloads are signed with HMAC-SHA256 in the X-VeriCorp-Signature header.
+
+SECTION 2: RATE LIMITS & STANDARD ERROR CODES
+--------------------------------------------------------------------------------
+Standard API rate limits are enforced per tenant at 120 requests per minute
+(burst capacity of 20 requests per second). Exceeding this quota triggers an
+HTTP 429 response with a Retry-After header indicating seconds to wait.
+
+Error Code Reference Table:
+Code     | HTTP Status | Meaning                        | Client Action
+---------+-------------+--------------------------------+----------------------
+ERR-400  | 400         | Malformed JSON or schema error | Fix payload; DO NOT retry
+ERR-401  | 401         | Invalid or expired JWT token   | Refresh token; DO NOT retry with same token
+ERR-403  | 403         | Insufficient OAuth scope       | Request scope update
+ERR-429  | 429         | Rate limit exceeded (120 rpm)  | Wait Retry-After; apply backoff
+ERR-503  | 503         | Upstream service unavailable   | Retry with exponential backoff
+
+SECTION 3: RETRY POLICY & IDEMPOTENCY
+--------------------------------------------------------------------------------
+Transient failures (HTTP 429, HTTP 502, HTTP 503, HTTP 504) must be retried
+using exponential backoff with full jitter:
+- Initial delay: 500 ms
+- Backoff multiplier: 2.0
+- Maximum retries: 4 attempts (total max wait ~7.5 seconds before jitter)
+- When ERR-429 includes a Retry-After header, clients must wait at least the
+  specified Retry-After duration before the next attempt.
+- Non-retryable errors (ERR-400, ERR-401, ERR-403) must fail immediately and
+  log the X-Correlation-Id header for Engineering support escalation.
+
+Idempotency:
+- All POST /v2/payments and POST /v2/orders requests must include a unique
+  Idempotency-Key (UUIDv4) header, retained by the server for 24 hours.
