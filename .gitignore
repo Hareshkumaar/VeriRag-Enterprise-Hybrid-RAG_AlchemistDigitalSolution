@@ -26,3 +26,7 @@ frontend/.vite/
 .DS_Store
 .vscode/
 .idea/
+
+# Local planning docs (excluded from GitHub)
+01_Project_Overview_and_Solution.md
+02_End_to_End_Implementation_Plan.md
