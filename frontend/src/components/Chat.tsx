@@ -88,12 +88,16 @@ export function Chat({ documents, turns, setTurns, onLastResponse }: ChatProps) 
 
   const renderCitedAnswer = (turnIdx: number, answer: string, citations: CitationItem[]) => {
     if (!citations.length) {
-      return <p className="text-sm leading-relaxed text-[#edf5ff] whitespace-pre-wrap">{answer}</p>;
+      return (
+        <p className="text-sm leading-relaxed text-[#edf5ff] whitespace-pre-wrap break-words">
+          {answer}
+        </p>
+      );
     }
     const labelMap = new Map(citations.map((c) => [c.label, c]));
     const parts = answer.split(/(\[[^\]]+\])/g);
     return (
-      <p className="text-sm leading-relaxed text-[#edf5ff] whitespace-pre-wrap">
+      <p className="text-sm leading-relaxed text-[#edf5ff] whitespace-pre-wrap break-words">
         {parts.map((part, i) => {
           const matched = labelMap.get(part);
           if (matched) {
@@ -102,7 +106,7 @@ export function Chat({ documents, turns, setTurns, onLastResponse }: ChatProps) 
                 key={`${part}-${i}`}
                 type="button"
                 onClick={() => handleCitationClick(turnIdx, matched)}
-                className="mx-0.5 inline-flex items-center rounded bg-[#a9baff]/15 px-1.5 py-0.5 text-xs font-medium text-[#a9baff] hover:bg-[#a9baff]/25 border border-[#a9baff]/30"
+                className="mx-0.5 my-0.5 inline-flex max-w-full items-center break-all text-left rounded bg-[#a9baff]/15 px-1.5 py-0.5 text-xs font-medium text-[#a9baff] hover:bg-[#a9baff]/25 border border-[#a9baff]/30"
               >
                 {part}
               </button>
@@ -115,13 +119,13 @@ export function Chat({ documents, turns, setTurns, onLastResponse }: ChatProps) 
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      <div className="flex flex-wrap items-center justify-end gap-2">
+    <div className="mx-auto max-w-3xl space-y-5 min-w-0">
+      <div className="flex flex-wrap items-center justify-start sm:justify-end gap-2">
         <select
           aria-label="Department Filter"
           value={department}
           onChange={(e) => setDepartment(e.target.value)}
-          className="rounded-lg border border-[#253544] bg-[#101925] px-2.5 py-1.5 text-xs text-[#edf5ff]"
+          className="w-full sm:w-auto min-w-0 rounded-lg border border-[#253544] bg-[#101925] px-2.5 py-1.5 text-xs text-[#edf5ff]"
         >
           <option value="">All Departments</option>
           {DEPARTMENTS.filter(Boolean).map((d) => (
@@ -135,7 +139,7 @@ export function Chat({ documents, turns, setTurns, onLastResponse }: ChatProps) 
           aria-label="Document Scope"
           value={selectedDocId}
           onChange={(e) => setSelectedDocId(e.target.value)}
-          className="rounded-lg border border-[#253544] bg-[#101925] px-2.5 py-1.5 text-xs text-[#edf5ff]"
+          className="w-full sm:w-auto max-w-full min-w-0 rounded-lg border border-[#253544] bg-[#101925] px-2.5 py-1.5 text-xs text-[#edf5ff]"
         >
           <option value="">All Ready Docs ({readyDocs.length})</option>
           {readyDocs.map((d) => (
@@ -174,11 +178,11 @@ export function Chat({ documents, turns, setTurns, onLastResponse }: ChatProps) 
             const isOpen = openEvidenceIdx === idx;
             return (
               <div key={idx} className="space-y-3">
-                <div className="ml-auto max-w-[85%] rounded-2xl bg-[#17364b] px-4 py-3 text-sm text-[#edf5ff]">
+                <div className="ml-auto max-w-[92%] sm:max-w-[85%] rounded-2xl bg-[#17364b] px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-[#edf5ff] break-words">
                   {turn.question}
                 </div>
 
-                <div className="rounded-2xl border border-[#253544] bg-[#111c29] p-4 space-y-3">
+                <div className="rounded-2xl border border-[#253544] bg-[#111c29] p-3 sm:p-4 space-y-3 min-w-0">
                   {!resp && !turn.error && (
                     <div className="text-xs text-[#39b9ed] animate-pulse">
                       Searching your knowledge base…

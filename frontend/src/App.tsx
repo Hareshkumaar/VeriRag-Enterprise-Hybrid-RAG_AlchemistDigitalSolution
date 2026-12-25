@@ -74,11 +74,11 @@ function AppShell() {
   const crumb = ROUTE_CRUMBS[pathname] || "Workspace";
 
   return (
-    <div className="min-h-screen bg-[#25282b] p-3.5">
+    <div className="min-h-screen bg-[#25282b] p-1.5 sm:p-3.5">
       <Sidebar />
-      <main className="ml-[66px] min-h-[calc(100vh-28px)] overflow-hidden rounded-r-[28px] bg-[radial-gradient(ellipse_at_55%_110%,#124b61_0%,transparent_65%),#0d0e12]">
+      <main className="ml-12 sm:ml-[66px] min-h-[calc(100vh-12px)] sm:min-h-[calc(100vh-28px)] overflow-x-hidden rounded-r-2xl sm:rounded-r-[28px] bg-[radial-gradient(ellipse_at_55%_110%,#124b61_0%,transparent_65%),#0d0e12]">
         <Header crumb={crumb} health={health} onTokenSaved={refreshData} />
-        <div className="mx-auto max-w-6xl px-6 py-7">
+        <div className="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-7">
           <Routes>
             <Route
               path="/chat"

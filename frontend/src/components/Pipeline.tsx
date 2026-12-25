@@ -25,7 +25,7 @@ export function Pipeline({ events, running = false }: PipelineProps) {
 
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
         {PIPELINE_NODES.map((n) => {
           const ev = latestByNode.get(n.id);
           const isDone = ev && ["done", "pass"].includes(ev.status);

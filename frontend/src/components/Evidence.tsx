@@ -106,7 +106,7 @@ export function Evidence({
                 </span>
               </div>
 
-              <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#edf5ff]/90">
+              <pre className="mt-2 whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-[#edf5ff]/90">
                 {item.text}
               </pre>
             </div>

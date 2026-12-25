@@ -121,7 +121,7 @@ export function DocumentLibrary({ documents, onRefresh }: DocumentLibraryProps) 
           </div>
 
           <div className="flex flex-wrap items-end gap-3">
-          <div className="flex-1 min-w-[220px]">
+          <div className="w-full sm:flex-1 sm:min-w-[220px] min-w-0">
             <label className="block text-xs text-[#9aaec0] mb-1" htmlFor="doc-file">
               Document File
             </label>
@@ -134,7 +134,7 @@ export function DocumentLibrary({ documents, onRefresh }: DocumentLibraryProps) 
             />
           </div>
 
-          <div className="w-40">
+          <div className="w-full sm:w-40">
             <label className="block text-xs text-[#9aaec0] mb-1" htmlFor="doc-dept">
               Department
             </label>
@@ -155,7 +155,7 @@ export function DocumentLibrary({ documents, onRefresh }: DocumentLibraryProps) 
           <button
             type="submit"
             disabled={!file || uploading}
-            className="rounded-lg bg-gradient-to-r from-[#1478ae] to-[#39b9ed] px-4 py-2 text-xs font-medium text-white hover:brightness-110 disabled:opacity-40 transition-all"
+            className="w-full sm:w-auto rounded-lg bg-gradient-to-r from-[#1478ae] to-[#39b9ed] px-4 py-2 text-xs font-medium text-white hover:brightness-110 disabled:opacity-40 transition-all"
           >
             {uploading ? "Indexing..." : "Upload & Index"}
           </button>

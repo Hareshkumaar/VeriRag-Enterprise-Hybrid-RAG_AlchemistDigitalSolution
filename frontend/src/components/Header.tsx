@@ -22,7 +22,7 @@ export function Header({ crumb, health, onTokenSaved }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-10 border-b border-[#253544]/70 bg-[#0a1019]/80 backdrop-blur-md">
-      <div className="flex h-14 items-center justify-between gap-3 px-6">
+      <div className="flex h-12 sm:h-14 items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-xs font-medium text-[#9aaec0] truncate">{crumb}</span>
         </div>
